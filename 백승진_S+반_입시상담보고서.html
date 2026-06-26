@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>백승진 입시상담 보고서</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 20mm;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Noto Serif KR', serif; 
+            color: #1a1a1a; 
+            background: #e8e8e8;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        
+        .container { 
+            width: 210mm;
+            height: auto;
+            margin: 0 auto 20px auto;
+            background: white;
+            padding: 20mm;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            page-break-after: always;
+        }
+        
+        .container:last-child {
+            page-break-after: avoid;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 35px;
+            border-bottom: 2px solid #0d2849;
+            padding-bottom: 15px;
+        }
+        
+        .header h1 { 
+            font-size: 28px; 
+            color: #0d2849;
+            margin-bottom: 8px;
+        }
+        
+        .header p {
+            font-size: 13px;
+            color: #666;
+        }
+        
+        .header-info {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-top: 12px;
+            font-size: 12px;
+        }
+        
+        .info-item {
+            text-align: center;
+            padding: 8px;
+            background: #f8fafc;
+            border-radius: 4px;
+        }
+        
+        .info-label { 
+            color: #666; 
+            font-size: 11px;
+            margin-bottom: 4px;
+        }
+        
+        .info-value { 
+            color: #0d2849; 
+            font-weight: bold;
+            font-size: 13px;
+        }
+        
+        .section {
+            margin-bottom: 35px;
+            page-break-inside: avoid;
+        }
+        
+        .section-title {
+            font-size: 18px;
+            color: #0d2849;
+            border-left: 4px solid #4a90e2;
+            padding-left: 12px;
+            margin-bottom: 18px;
+            margin-top: 0;
+            font-weight: bold;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 18px;
+            background: white;
+            font-size: 12px;
+        }
+        
+        th {
+            background: #0d2849;
+            color: white;
+            padding: 10px 10px;
+            text-align: left;
+            font-weight: bold;
+            font-size: 12px;
+            border: 1px solid #0d2849;
+            line-height: 1.5;
+        }
+        
+        td {
+            padding: 9px 10px;
+            border: 1px solid #e0e0e0;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+        
+        tr:nth-child(even) {
+            background: #f8fafc;
+        }
+        
+        tr:hover {
+            background: #eff5ff;
+        }
+        
+        .level-badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-weight: bold;
+            font-size: 11px;
+            white-space: nowrap;
+        }
+        
+        .level-stable {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .level-appropriate {
+            background: #cfe2ff;
+            color: #084298;
+        }
+        
+        .level-challenge {
+            background: #fff3cd;
+            color: #664d03;
+        }
+        
+        .level-reach {
+            background: #f8d7da;
+            color: #842029;
+        }
+        
+        .level-dream {
+            background: #e2e3e5;
+            color: #383d41;
+        }
+        
+        .diff-plus {
+            color: #0d5cb8;
+            font-weight: bold;
+        }
+        
+        .diff-minus {
+            color: #dc3545;
+            font-weight: bold;
+        }
+        
+        .chart-container {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+            padding: 30px 20px;
+            background: #f8fafc;
+            border-radius: 8px;
+        }
+        
+        .chart-item {
+            text-align: center;
+        }
+        
+        .chart-item img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .image-container {
+            text-align: center;
+            margin: 15px 0;
+            padding: 12px;
+            background: #f8fafc;
+            border-radius: 6px;
+            page-break-inside: avoid;
+        }
+        
+        .image-container img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 6px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+        
+        .note {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 12px 12px;
+            margin: 15px 0;
+            font-size: 11px;
+            border-radius: 2px;
+            line-height: 1.6;
+        }
+        
+        .sub-title {
+            font-size: 14px;
+            color: #0d2849;
+            margin: 18px 0 12px 0;
+            font-weight: bold;
+            border-left: 3px solid #4a90e2;
+            padding-left: 10px;
+        }
+        
+        .subsection-title {
+            font-size: 14px;
+            color: #0d2849;
+            margin: 18px 0 12px 0;
+            font-weight: bold;
+            border-left: 3px solid #4a90e2;
+            padding-left: 10px;
+        }
+        
+        .university-tag {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: bold;
+            margin-right: 6px;
+            white-space: nowrap;
+        }
+        
+        .tag-1st {
+            background: #ffc107;
+            color: #333;
+        }
+        
+        .tag-2nd {
+            background: #17a2b8;
+            color: white;
+        }
+        
+        .tag-3rd {
+            background: #6c757d;
+            color: white;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 12px;
+            border-top: 1px solid #e0e0e0;
+            color: #666;
+            font-size: 10px;
+            line-height: 1.6;
+        }
+        
+        .footer p {
+            margin: 3px 0;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .container {
+                width: 100%;
+                margin: 0;
+                padding: 20mm;
+                box-shadow: none;
+                page-break-after: always;
+            }
+            
+            .container:last-child {
+                page-break-after: avoid;
+            }
+            
+            table {
+                page-break-inside: avoid;
+            }
+            
+            .section {
+                page-break-inside: avoid;
+            }
+            
+            .image-container {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 헤더 -->
+        <div class="header">
+            <h1>백승진 학생</h1>
+            <p>2026년 6월 모의고사 입시상담 보고서</p>
+            <div class="header-info">
+                <div class="info-item">
+                    <div class="info-label">학교</div>
+                    <div class="info-value">서천고 1학년</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">목표 과목</div>
+                    <div class="info-value">수학/수학교육과</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">1순위</div>
+                    <div class="info-value">한양대</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">2순위/3순위</div>
+                    <div class="info-value">경희대/건국대</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 현재 성적 -->
+        <div class="section">
+            <div class="section-title">현재 성적 (2026년 6월 모의고사)</div>
+            <table>
+                <tr>
+                    <th>과목</th>
+                    <th>표준점수</th>
+                    <th>등급</th>
+                </tr>
+                <tr>
+                    <td>국어</td>
+                    <td>125점</td>
+                    <td>3등급</td>
+                </tr>
+                <tr>
+                    <td>수학</td>
+                    <td>145점</td>
+                    <td><strong style="color: #27ae60;">1등급</strong></td>
+                </tr>
+                <tr>
+                    <td>영어</td>
+                    <td>절대평가</td>
+                    <td>2등급</td>
+                </tr>
+                <tr>
+                    <td>한국사</td>
+                    <td>절대평가</td>
+                    <td>2등급</td>
+                </tr>
+                <tr>
+                    <td>탐구1(사회)</td>
+                    <td>54점</td>
+                    <td>5등급</td>
+                </tr>
+                <tr>
+                    <td>탐구2(과학)</td>
+                    <td>62점</td>
+                    <td>3등급</td>
+                </tr>
+            </table>
+            
+            <div class="note">
+                <strong>강점:</strong> 수학 1등급이 고3까지 유지가되면 대입에 엄청 유리하지만 1등급 유지가 쉽지않다.<br>
+                <strong>약점:</strong> 국어 3등급, 과학 3등급은 보완해야 한다.
+            </div>
+        </div>
+
+         <!-- 3지망 대학 분석 -->
+        <div class="section">
+            <div class="section-title">희망 대학별 합격 가능성 분석</div>
+            
+            <!-- 1순위: 한양대 -->
+            <div class="subsection-title">
+                <span class="university-tag tag-1st">1순위</span> 한양대 수학교육과 (합격률: 47% 소신)
+            </div>
+            <table>
+                <tr>
+                    <th>과목</th>
+                    <th>내 현재 점수</th>
+                    <th>한양대 합격선</th>
+                    <th>현재 점수와의 차이</th>
+                </tr>
+                <tr><td>국어 (표준점수)</td><td>124.0점</td><td>127.0점</td><td class="diff-minus">-3.0점</td></tr>
+                <tr><td>수학 (표준점수)</td><td>142.0점</td><td>131.1점</td><td class="diff-plus">+10.9점</td></tr>
+                <tr><td>탐구1 (표준점수)</td><td>55.0점</td><td>62.0점</td><td class="diff-minus">-7.0점</td></tr>
+                <tr><td>탐구2 (표준점수)</td><td>62.0점</td><td>65.0점</td><td class="diff-minus">-3.0점</td></tr>
+                <tr><td>영어 (등급)</td><td>2등급</td><td>1등급</td><td class="diff-minus">-1등급</td></tr>
+                <tr><td>한국사 (등급)</td><td>2등급</td><td>1등급</td><td class="diff-minus">-1등급</td></tr>
+            </table>
+            <div class="note">
+                <strong>분석:</strong> 수학이 강해서 합격선보다 약 11점 높지만, 국어, 탐구, 영어에서 모두 부족합니다. 현재 2.4점 필요합니다. 여름방학 동안 국어를 조금 올리면 충분히 합격 가능합니다.
+            </div>
+            
+            <div class="image-container">
+                <img src="1.png" alt="한양대 수학교육과 차트">
+            </div>
+ 
+            <!-- 2순위: 경희대 -->
+            <div class="subsection-title">
+                <span class="university-tag tag-2nd">2순위</span> 경희대 수학과 (합격률: 54% 적정)
+            </div>
+            <table>
+                <tr>
+                    <th>과목</th>
+                    <th>내 현재 점수</th>
+                    <th>경희대 합격선</th>
+                    <th>현재 점수와의 차이</th>
+                </tr>
+                <tr><td>국어 (표준점수)</td><td>124.0점</td><td>135.2점</td><td class="diff-minus">-11.2점</td></tr>
+                <tr><td>수학 (표준점수)</td><td>142.0점</td><td>123.3점</td><td class="diff-plus">+18.7점</td></tr>
+                <tr><td>탐구1 (표준점수)</td><td>55.0점</td><td>63.0점</td><td class="diff-minus">-8.0점</td></tr>
+                <tr><td>탐구2 (표준점수)</td><td>62.0점</td><td>61.8점</td><td class="diff-plus">+0.2점</td></tr>
+                <tr><td>영어 (등급)</td><td>2등급</td><td>2등급</td><td>동등</td></tr>
+            </table>
+            <div class="note">
+                <strong>분석:</strong> 수학이 매우 우수해서(+18.7점) 국어 부족분을 보충할 수 있습니다. 현재 1.9점만 더 필요합니다. 가장 현실적인 합격 가능성이 높은 대학입니다. 적정 지원의 대표 대학입니다!
+            </div>
+            
+            <div class="image-container">
+                <img src="2.png" alt="경희대 수학과 차트">
+            </div>
+ 
+            <!-- 3순위: 건국대 -->
+            <div class="subsection-title">
+                <span class="university-tag tag-3rd">3순위</span> 건국대 수학과 (합격률: 68% 안정)
+            </div>
+            <table>
+                <tr>
+                    <th>과목</th>
+                    <th>내 현재 점수</th>
+                    <th>건국대 합격선</th>
+                    <th>현재 점수와의 차이</th>
+                </tr>
+                <tr><td>국어 (표준점수)</td><td>124.0점</td><td>135.4점</td><td class="diff-minus">-11.4점</td></tr>
+                <tr><td>수학 (표준점수)</td><td>142.0점</td><td>124.1점</td><td class="diff-plus">+17.9점</td></tr>
+                <tr><td>탐구1 (표준점수)</td><td>55.0점</td><td>63.0점</td><td class="diff-minus">-8.0점</td></tr>
+                <tr><td>탐구2 (표준점수)</td><td>62.0점</td><td>53.4점</td><td class="diff-plus">+8.6점</td></tr>
+                <tr><td>영어 (등급)</td><td>2등급</td><td>2등급</td><td>동등</td></tr>
+            </table>
+            <div class="note">
+                <strong>분석:</strong> 건국대는 탐구2에서 8.6점 여유가 있어서 가장 안정적입니다. 현재 14.6점의 여유가 있어 확실한 합격 가능성이 있습니다. 안정권 지원의 최고 추천 대학입니다!
+            </div>
+            
+            <div class="image-container">
+                <img src="3.png" alt="건국대 수학과 차트">
+            </div>
+        </div>
+
+        <!-- 수학/수학교육과 적정지원 -->
+        <div class="section">
+            <div class="section-title">수학/수학교육과 적정지원 대학</div>
+            <table>
+                <tr>
+                    <th>대학명</th>
+                    <th>모집단위</th>
+                    <th>모집인원</th>
+                    <th>지원 레벨</th>
+                    <th>환산점수</th>
+                    <th>현재 점수와의 차이</th>
+                </tr>
+                <tr><td>경희대</td><td>수학과</td><td>19명</td><td><span class="level-badge level-appropriate">적정</span></td><td>390.19</td><td class="diff-plus">+1.9</td></tr>
+                <tr><td>이화여대</td><td>수학교육과</td><td>13명</td><td><span class="level-badge level-appropriate">적정</span></td><td>907.94</td><td class="diff-plus">+1.0</td></tr>
+            </table>
+        </div>
+
+        <!-- 수학/수학교육과 소신지원 -->
+        <div class="section">
+            <div class="section-title">수학/수학교육과 소신지원 대학</div>
+            <table>
+                <tr>
+                    <th>대학명</th>
+                    <th>모집단위</th>
+                    <th>모집인원</th>
+                    <th>지원 레벨</th>
+                    <th>환산점수</th>
+                    <th>현재 점수와의 차이</th>
+                </tr>
+                <tr><td>한양대</td><td>수학교육과</td><td>8명</td><td><span class="level-badge level-challenge">소신</span></td><td>794.72</td><td class="diff-minus">-2.4</td></tr>
+                <tr><td>한양대</td><td>수학과</td><td>15명</td><td><span class="level-badge level-challenge">소신</span></td><td>794.72</td><td class="diff-minus">-9.2</td></tr>
+                <tr><td>서강대</td><td>수학과</td><td>16명</td><td><span class="level-badge level-challenge">소신</span></td><td>505.81</td><td class="diff-minus">-5.0</td></tr>
+                <tr><td>중앙대</td><td>수학과</td><td>17명</td><td><span class="level-badge level-challenge">소신</span></td><td>755.92</td><td class="diff-minus">-11.3</td></tr>
+            </table>
+        </div>
+
+        <!-- 수학/수학교육과 상향지원 -->
+        <div class="section">
+            <div class="section-title">수학/수학교육과 상향지원 대학</div>
+            <table>
+                <tr>
+                    <th>대학명</th>
+                    <th>모집단위</th>
+                    <th>모집인원</th>
+                    <th>지원 레벨</th>
+                    <th>환산점수</th>
+                    <th>현재 점수와의 차이</th>
+                </tr>
+                <tr><td>성균관대</td><td>수학교육과</td><td>16명</td><td><span class="level-badge level-reach">상향</span></td><td>716</td><td class="diff-minus">-20.7</td></tr>
+                <tr><td>고려대</td><td>수학과</td><td>7명</td><td><span class="level-badge level-reach">상향</span></td><td>513.87</td><td class="diff-minus">-19.6</td></tr>
+                <tr><td>고려대</td><td>수학교육과(일반전형)</td><td>9명</td><td><span class="level-badge level-reach">상향</span></td><td>642.33</td><td class="diff-minus">-24.7</td></tr>
+                <tr><td>서울대</td><td>수학교육과</td><td>10명</td><td><span class="level-badge level-reach">상향</span></td><td>387.5</td><td class="diff-minus">-13.7</td></tr>
+                 </table>
+        </div>
+
+        <!-- 수학/수학교육과 도전지원 -->
+        <div class="section">
+            <div class="section-title">수학/수학교육과 도전지원 대학</div>
+            <table>
+                <tr>
+                    <th>대학명</th>
+                    <th>모집단위</th>
+                    <th>모집인원</th>
+                    <th>지원 레벨</th>
+                    <th>환산점수</th>
+                    <th>현재 점수와의 차이</th>
+                </tr>
+                <tr><td>연세대</td><td>수학과</td><td>13명</td><td><span class="level-badge level-dream">도전</span></td><td>643.8</td><td class="diff-minus">-37.0</td></tr>
+            </table>
+        </div>
+
+        <!-- 한양대 정시합격예측 -->
+        <div class="section">
+            <div class="section-title">한양대 정시합격예측 (47% 소신)</div>
+            <div class="note">
+                현재 한양대 수학교육과 합격을 위해서는 2.4점이 더 필요합니다. 여름방학 동안 국어 점수를 2~3점 올리면 충분히 합격 가능합니다.
+            </div>
+            <table>
+                <tr>
+                    <th>모집단위</th>
+                    <th>모집인원</th>
+                    <th>지원 레벨</th>
+                    <th>환산점수</th>
+                    <th>현재 점수와의 차이</th>
+                </tr>
+                <tr><td>의류학과</td><td>8명</td><td><span class="level-badge level-stable">안정</span></td><td>794.3</td><td class="diff-plus">+11.7</td></tr>
+                <tr><td>식품영양학과</td><td>8명</td><td><span class="level-badge level-stable">안정</span></td><td>794.72</td><td class="diff-plus">+11.4</td></tr>
+                <tr><td>건설환경공학과</td><td>23명</td><td><span class="level-badge level-appropriate">적정</span></td><td>794.72</td><td class="diff-plus">+0.5</td></tr>
+                <tr><td>도시공학과</td><td>16명</td><td><span class="level-badge level-challenge">소신</span></td><td>794.72</td><td class="diff-minus">-1.1</td></tr>
+                <tr><td>자원환경공학과</td><td>14명</td><td><span class="level-badge level-challenge">소신</span></td><td>794.72</td><td class="diff-minus">-1.7</td></tr>
+                <tr><td>경제금융학부</td><td>53명</td><td><span class="level-badge level-challenge">소신</span></td><td>794.3</td><td class="diff-minus">-2.8</td></tr>
+                <tr><td>건축공학부</td><td>16명</td><td><span class="level-badge level-challenge">소신</span></td><td>794.72</td><td class="diff-minus">-2.3</td></tr>
+                <tr><td>수학교육과</td><td>8명</td><td><span class="level-badge level-challenge">소신</span></td><td>794.72</td><td class="diff-minus">-2.4</td></tr>
+                <tr><td>산업공학과</td><td>20명</td><td><span class="level-badge level-challenge">소신</span></td><td>794.72</td><td class="diff-minus">-8.0</td></tr>
+                <tr><td>기계공학부</td><td>65명</td><td><span class="level-badge level-challenge">소신</span></td><td>794.72</td><td class="diff-minus">-9.3</td></tr>
+                <tr><td>생명과학과</td><td>17명</td><td><span class="level-badge level-challenge">소신</span></td><td>794.72</td><td class="diff-minus">-8.7</td></tr>
+                <tr><td>수학과</td><td>15명</td><td><span class="level-badge level-challenge">소신</span></td><td>794.72</td><td class="diff-minus">-9.2</td></tr>
+                <tr><td>바이오메디컬공학전공</td><td>12명</td><td><span class="level-badge level-challenge">소신</span></td><td>794.72</td><td class="diff-minus">-9.4</td></tr>
+                <tr><td>유기나노공학과</td><td>14명</td><td><span class="level-badge level-challenge">소신</span></td><td>794.72</td><td class="diff-minus">-9.6</td></tr>
+                <tr><td>교육학과</td><td>9명</td><td><span class="level-badge level-challenge">소신</span></td><td>792.19</td><td class="diff-minus">-10.8</td></tr>
+                <tr><td>화학과</td><td>20명</td><td><span class="level-badge level-challenge">소신</span></td><td>794.72</td><td class="diff-minus">-11.8</td></tr>
+                <tr><td>화학공학과</td><td>25명</td><td><span class="level-badge level-challenge">소신</span></td><td>794.72</td><td class="diff-minus">-13.3</td></tr>
+                <tr><td>신소재공학부</td><td>42명</td><td><span class="level-badge level-reach">상향</span></td><td>794.72</td><td class="diff-minus">-14.0</td></tr>
+                <tr><td>에너지공학과</td><td>14명</td><td><span class="level-badge level-reach">상향</span></td><td>794.72</td><td class="diff-minus">-17.0</td></tr>
+                <tr><td>컴퓨터소프트웨어학부</td><td>69명</td><td><span class="level-badge level-reach">상향</span></td><td>794.72</td><td class="diff-minus">-17.5</td></tr>
+                <tr><td>간호학과</td><td>13명</td><td><span class="level-badge level-reach">상향</span></td><td>794.72</td><td class="diff-minus">-18.7</td></tr>
+                <tr><td>응용전자공학부</td><td>79명</td><td><span class="level-badge level-reach">상향</span></td><td>794.72</td><td class="diff-minus">-18.3</td></tr>
+                <tr><td>전기공학전공</td><td>26명</td><td><span class="level-badge level-reach">상향</span></td><td>794.72</td><td class="diff-minus">-18.9</td></tr>
+                <tr><td>생명공학과</td><td>11명</td><td><span class="level-badge level-reach">상향</span></td><td>794.72</td><td class="diff-minus">-19.9</td></tr>
+                <tr><td>데이터사이언스학부</td><td>30명</td><td><span class="level-badge level-reach">상향</span></td><td>794.72</td><td class="diff-minus">-27.0</td></tr>
+                <tr><td>건축학부</td><td>18명</td><td><span class="level-badge level-reach">상향</span></td><td>794.72</td><td class="diff-minus">-28.1</td></tr>
+                <tr><td>미래자동차공학과</td><td>29명</td><td><span class="level-badge level-reach">상향</span></td><td>794.72</td><td class="diff-minus">-27.1</td></tr>
+                <tr><td>반도체공학과</td><td>10명</td><td><span class="level-badge level-reach">상향</span></td><td>794.72</td><td class="diff-minus">-30.7</td></tr>
+                <tr><td>정보시스템학과</td><td>17명</td><td><span class="level-badge level-reach">상향</span></td><td>794.3</td><td class="diff-minus">-33.6</td></tr>
+                <tr><td>한양인터칼리지학부</td><td>60명</td><td><span class="level-badge level-reach">상향</span></td><td>794.3</td><td class="diff-minus">-40.7</td></tr>
+                <tr><td>의예과</td><td>44명</td><td><span class="level-badge level-dream">도전</span></td><td>794.72</td><td class="diff-minus">-96.7</td></tr>
+            </table>
+        </div>
+
+        <!-- 경희대 정시합격예측 -->
+        <div class="section">
+            <div class="section-title">경희대 정시합격예측 </div>
+            <div class="note">
+                경의대 수학과는 합격률 54% 로 적정단계,  1.9점만 더 필요합니다. 가장 현실적인 합격 가능성이 높은 대학입니다.
+            </div>
+            <table>
+                <tr>
+                    <th>모집단위</th>
+                    <th>모집인원</th>
+                    <th>지원 레벨</th>
+                    <th>환산점수</th>
+                    <th>현재 점수와의 차이</th>
+                </tr>
+                <tr><td>응용바이오소재공학과</td><td>8명</td><td><span class="level-badge level-stable">안정</span></td><td>390.19</td><td class="diff-plus">+8.8</td></tr>
+                <tr><td>건축공학과</td><td>37명</td><td><span class="level-badge level-stable">안정</span></td><td>390.19</td><td class="diff-plus">+8.1</td></tr>
+                <tr><td>사회기반시스템공학과</td><td>37명</td><td><span class="level-badge level-stable">안정</span></td><td>390.19</td><td class="diff-plus">+7.9</td></tr>
+                <tr><td>자율전공학부</td><td>71명</td><td><span class="level-badge level-stable">안정</span></td><td>384.38</td><td class="diff-plus">+7.4</td></tr>
+                <tr><td>건축학과</td><td>25명</td><td><span class="level-badge level-stable">안정</span></td><td>390.19</td><td class="diff-plus">+7.7</td></tr>
+                <tr><td>스마트팜과학과</td><td>8명</td><td><span class="level-badge level-stable">안정</span></td><td>390.19</td><td class="diff-plus">+7.1</td></tr>
+                <tr><td>환경학및환경공학과</td><td>23명</td><td><span class="level-badge level-stable">안정</span></td><td>390.19</td><td class="diff-plus">+7.0</td></tr>
+                <tr><td>식품생명공학과</td><td>7명</td><td><span class="level-badge level-stable">안정</span></td><td>390.19</td><td class="diff-plus">+6.3</td></tr>
+                <tr><td>조리&푸드디자인학과</td><td>5명</td><td><span class="level-badge level-stable">안정</span></td><td>384.38</td><td class="diff-plus">+6.0</td></tr>
+                <tr><td>원자력공학과</td><td>27명</td><td><span class="level-badge level-stable">안정</span></td><td>390.19</td><td class="diff-plus">+6.3</td></tr>
+                <tr><td>우주과학과</td><td>19명</td><td><span class="level-badge level-stable">안정</span></td><td>390.19</td><td class="diff-plus">+5.5</td></tr>
+                <tr><td>식품영양학과</td><td>15명</td><td><span class="level-badge level-stable">안정</span></td><td>390.19</td><td class="diff-plus">+5.7</td></tr>
+                <tr><td>응용물리학과</td><td>19명</td><td><span class="level-badge level-stable">안정</span></td><td>390.19</td><td class="diff-plus">+5.2</td></tr>
+                <tr><td>응용수학과</td><td>17명</td><td><span class="level-badge level-stable">안정</span></td><td>390.19</td><td class="diff-plus">+5.3</td></tr>
+                <tr><td>응용화학과</td><td>26명</td><td><span class="level-badge level-stable">안정</span></td><td>390.19</td><td class="diff-plus">+4.9</td></tr>
+                <tr><td>간호학과</td><td>39명</td><td><span class="level-badge level-stable">안정</span></td><td>390.19</td><td class="diff-plus">+5.0</td></tr>
+                <tr><td>유전생명공학과</td><td>11명</td><td><span class="level-badge level-stable">안정</span></td><td>390.19</td><td class="diff-plus">+4.6</td></tr>
+                <tr><td>산업경영공학과</td><td>35명</td><td><span class="level-badge level-appropriate">적정</span></td><td>390.19</td><td class="diff-plus">+4.0</td></tr>
+                <tr><td>기계공학부</td><td>67명</td><td><span class="level-badge level-appropriate">적정</span></td><td>390.19</td><td class="diff-plus">+3.6</td></tr>
+                <tr><td>물리학과</td><td>20명</td><td><span class="level-badge level-appropriate">적정</span></td><td>390.19</td><td class="diff-plus">+3.5</td></tr>
+                <tr><td>생체의공학과</td><td>29명</td><td><span class="level-badge level-appropriate">적정</span></td><td>390.19</td><td class="diff-plus">+2.9</td></tr>
+                <tr><td>화학공학과</td><td>31명</td><td><span class="level-badge level-appropriate">적정</span></td><td>390.19</td><td class="diff-plus">+2.8</td></tr>
+                <tr><td>화학과</td><td>18명</td><td><span class="level-badge level-appropriate">적정</span></td><td>390.19</td><td class="diff-plus">+2.1</td></tr>
+                <tr><td>수학과</td><td>19명</td><td><span class="level-badge level-appropriate">적정</span></td><td>390.19</td><td class="diff-plus">+1.9</td></tr>
+                <tr><td>신소재공학과</td><td>34명</td><td><span class="level-badge level-appropriate">적정</span></td><td>390.19</td><td class="diff-plus">+1.1</td></tr>
+                <tr><td>소프트웨어융합학과</td><td>29명</td><td><span class="level-badge level-appropriate">적정</span></td><td>390.19</td><td class="diff-plus">+0.1</td></tr>
+                <tr><td>전자공학과</td><td>54명</td><td><span class="level-badge level-appropriate">적정</span></td><td>390.19</td><td class="diff-minus">-0.2</td></tr>
+                <tr><td>컴퓨터공학과</td><td>44명</td><td><span class="level-badge level-appropriate">적정</span></td><td>390.19</td><td class="diff-minus">-0.2</td></tr>
+                <tr><td>반도체공학과</td><td>13명</td><td><span class="level-badge level-challenge">소신</span></td><td>390.19</td><td class="diff-minus">-0.5</td></tr>
+                <tr><td>약과학과</td><td>9명</td><td><span class="level-badge level-challenge">소신</span></td><td>390.19</td><td class="diff-minus">-1.5</td></tr>
+                <tr><td>의상학과</td><td>16명</td><td><span class="level-badge level-challenge">소신</span></td><td>377.89</td><td class="diff-minus">-3.2</td></tr>
+                <tr><td>주거환경학과</td><td>16명</td><td><span class="level-badge level-challenge">소신</span></td><td>377.89</td><td class="diff-minus">-3.6</td></tr>
+                <tr><td>한약학과</td><td>18명</td><td><span class="level-badge level-reach">상향</span></td><td>390.19</td><td class="diff-minus">-8.2</td></tr>
+                <tr><td>약학과</td><td>21명</td><td><span class="level-badge level-dream">도전</span></td><td>390.19</td><td class="diff-minus">-33.7</td></tr>
+                <tr><td>한의예과</td><td>44명</td><td><span class="level-badge level-dream">도전</span></td><td>390.19</td><td class="diff-minus">-36.7</td></tr>
+                <tr><td>의예과</td><td>55명</td><td><span class="level-badge level-dream">도전</span></td><td>390.19</td><td class="diff-minus">-49.1</td></tr>
+                <tr><td>치의예과</td><td>40명</td><td><span class="level-badge level-dream">도전</span></td><td>390.19</td><td class="diff-minus">-40.9</td></tr>
+            </table>
+        </div>
+
+        <!-- 건국대 정시합격예측 -->
+        <div class="section">
+            <div class="section-title">건국대 정시합격예측 </div>
+            <div class="note">
+                건국대 수학과는 합격률 68% 로 가장 안정적인 지원 대학입니다. 현재 14.6점의 여유가 있어 확실한 합격 가능성이 있습니다.
+            </div>
+            <table>
+                <tr>
+                    <th>모집단위</th>
+                    <th>모집인원</th>
+                    <th>지원 레벨</th>
+                    <th>환산점수</th>
+                    <th>현재 점수와의 차이</th>
+                </tr>
+                <tr><td>식품자원과학과</td><td>12명</td><td><span class="level-badge level-stable">안정</span></td><td>685.25</td><td class="diff-plus">+22.9</td></tr>
+                <tr><td>환경보건산림조경학부</td><td>23명</td><td><span class="level-badge level-stable">안정</span></td><td>685.25</td><td class="diff-plus">+22.3</td></tr>
+                <tr><td>동물자원식품과햑유통학부</td><td>42명</td><td><span class="level-badge level-stable">안정</span></td><td>685.25</td><td class="diff-plus">+21.7</td></tr>
+                <tr><td>공과대학자유전공학부</td><td>62명</td><td><span class="level-badge level-stable">안정</span></td><td>685.25</td><td class="diff-plus">+21.3</td></tr>
+                <tr><td>건축학부</td><td>39명</td><td><span class="level-badge level-stable">안정</span></td><td>685.25</td><td class="diff-plus">+20.1</td></tr>
+                <tr><td>사회환경공학부</td><td>42명</td><td><span class="level-badge level-stable">안정</span></td><td>685.25</td><td class="diff-plus">+18.9</td></tr>
+                <tr><td>융합기술원자유전공학부</td><td>2명</td><td><span class="level-badge level-stable">안정</span></td><td>685.25</td><td class="diff-plus">+19.3</td></tr>
+                <tr><td>응용통계학과</td><td>18명</td><td><span class="level-badge level-stable">안정</span></td><td>685.25</td><td class="diff-plus">+17.6</td></tr>
+                <tr><td>KU자유공학부</td><td>62명</td><td><span class="level-badge level-stable">안정</span></td><td>685.25</td><td class="diff-plus">+15.7</td></tr>
+                <tr><td>물리학과</td><td>12명</td><td><span class="level-badge level-stable">안정</span></td><td>685.25</td><td class="diff-plus">+16.2</td></tr>
+                <tr><td>수학교육과</td><td>8명</td><td><span class="level-badge level-stable">안정</span></td><td>685.25</td><td class="diff-plus">+16.6</td></tr>
+                <tr><td>화학과</td><td>11명</td><td><span class="level-badge level-stable">안정</span></td><td>685.25</td><td class="diff-plus">+16.7</td></tr>
+                <tr><td>생명과학특성학과</td><td>12명</td><td><span class="level-badge level-stable">안정</span></td><td>685.25</td><td class="diff-plus">+16.0</td></tr>
+                <tr><td>사회과학대학융합전공학부</td><td>3명</td><td><span class="level-badge level-stable">안정</span></td><td>685.25</td><td class="diff-plus">+15.8</td></tr>
+                <tr><td>생물공학과</td><td>16명</td><td><span class="level-badge level-stable">안정</span></td><td>685.25</td><td class="diff-plus">+14.2</td></tr>
+                <tr><td>수학과</td><td>8명</td><td><span class="level-badge level-stable">안정</span></td><td>685.25</td><td class="diff-plus">+14.5</td></tr>
+                <tr><td>신입공학과</td><td>16명</td><td><span class="level-badge level-stable">안정</span></td><td>685.25</td><td class="diff-plus">+14.6</td></tr>
+                <tr><td>가계로봇자동차공학부</td><td>40명</td><td><span class="level-badge level-stable">안정</span></td><td>685.25</td><td class="diff-plus">+13.8</td></tr>
+                <tr><td>재료공학과</td><td>26명</td><td><span class="level-badge level-stable">안정</span></td><td>685.25</td><td class="diff-plus">+13.4</td></tr>
+                <tr><td>황공우주모빌리티공학과</td><td>25명</td><td><span class="level-badge level-stable">안정</span></td><td>685.25</td><td class="diff-plus">+13.9</td></tr>
+                <tr><td>융합생명공학과</td><td>11명</td><td><span class="level-badge level-stable">안정</span></td><td>685.25</td><td class="diff-plus">+13.0</td></tr>
+                <tr><td>영어교육과</td><td>8명</td><td><span class="level-badge level-stable">안정</span></td><td>676.25</td><td class="diff-plus">+12.1</td></tr>
+                <tr><td>시스템생명공학과</td><td>12명</td><td><span class="level-badge level-stable">안정</span></td><td>685.25</td><td class="diff-plus">+12.2</td></tr>
+                <tr><td>일어교육과</td><td>3명</td><td><span class="level-badge level-stable">안정</span></td><td>676.25</td><td class="diff-plus">+11.3</td></tr>
+                <tr><td>교육공학과</td><td>13명</td><td><span class="level-badge level-stable">안정</span></td><td>676.25</td><td class="diff-plus">+11.2</td></tr>
+                <tr><td>첨단바이오공학부</td><td>19명</td><td><span class="level-badge level-stable">안정</span></td><td>685.25</td><td class="diff-plus">+10.4</td></tr>
+                <tr><td>컴퓨터공학부</td><td>48명</td><td><span class="level-badge level-stable">안정</span></td><td>685.25</td><td class="diff-plus">+8.1</td></tr>
+                <tr><td>전기정자공학부</td><td>63명</td><td><span class="level-badge level-stable">안정</span></td><td>685.25</td><td class="diff-plus">+8.0</td></tr>
+                <tr><td>화공생명에너지공학부</td><td>31명</td><td><span class="level-badge level-appropriate">적정</span></td><td>685.25</td><td class="diff-plus">+7.1</td></tr>
+                <tr><td>수의예과</td><td>39명</td><td><span class="level-badge level-dream">도전</span></td><td>685.25</td><td class="diff-minus">-46.8</td></tr>
+            </table>
+        </div>
+
+        <!-- 핵심 포인트 -->
+        <div class="section">
+            <div class="section-title">핵심 전략</div>
+            <div class="note">
+                <strong>강점 활용:</strong> 수학 1등급은 수학/수학교육과 지원에 가장 큰 무기입니다. 이 강점을 잘 유지하세요.<br><br>
+                <strong>보완 과제:</strong> 국어 3등급을 2등급으로 올리면 한양대(47%)→소신에서 적정으로 올라갈 수 있습니다.<br><br>
+                <strong>추천 전략:</strong> 
+                - 안정권: 건국대(68%) 이상에서 1~2개 선택
+                - 적정권: 경희대(54%) 필수 지원
+                - 소신권: 한양대(47%)는 꼭 도전해보세요
+                - 상향: SKY 대학도 충분히 가능한 수준입니다<br><br>
+                <strong>최종 조언:</strong> 현재 수학 1등급이라는 강력한 무기가 있지만 수학 1등급을 수능까지 유지하는 건 결코 쉽지않습니다. 이과에서 수학1등급은 상위권 대학의 필수요건이니 수학에 대한 비중을 항상 크게 가져가면서, 고1인 지금부터 국어와 탐구만 조금 보완하면 고3 때는 훨씬 더 나은 결과를 얻을 수 있습니다!
+            </div>
+        </div>
+
+        <!-- 풋터 -->
+        <div class="footer">
+            <p><strong>MATHY YURI | 서천고 수학</strong></p>
+            <p>2026년 6월 모의고사 기반 입시상담 보고서</p>
+            <p>3개 지망대학 + 수학과/수학교육과 모든 지원 레벨별 대학 포함</p>
+        </div>
+    </div>
+</body>
+</html>
